@@ -1,0 +1,10 @@
+.titulo1 {
+    text-align: center;
+    margin-top: 20px;
+}
+.tabela1 {
+    display: grid;
+    grid-template-columns: 1fr 3fr; /* Cria dois grids: um menor na esquerda e um maior na direita */
+    gap: 20px;
+    margin-top: 20px;
+}
