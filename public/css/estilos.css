@@ -1,10 +1,116 @@
+/* TITULOS  */
+
 .titulo1 {
     text-align: center;
+    background-color: #615bbc;
+    padding: 10px;
+    color: white;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+}
+
+
+
+/* TABELAS  */
+.tabela-container {
+    width: 100%;
+    overflow-x:auto;
     margin-top: 20px;
 }
 .tabela1 {
-    display: grid;
-    grid-template-columns: 1fr 3fr; /* Cria dois grids: um menor na esquerda e um maior na direita */
-    gap: 20px;
-    margin-top: 20px;
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    background-color:white;
 }
+.tabela1 th,
+.tabela1 td {
+    padding: 10px;
+    border: 1px solid #000000; /* 🔥 horizontal + vertical */
+    vertical-align: middle;
+}
+.tabela1 th {
+    background-color: #615bbc;
+    color: white;
+    padding: 10px;
+    text-align: center;
+}
+.tabela1 tbody tr:nth-child(even) {
+    background-color: #615bbc;
+}
+.tabela1 tbody tr:hover {
+    background-color: #bbafaf;
+}
+.acoes{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.acoes form {
+    margin: 0;
+}
+.btn-editar,
+.btn-excluir {
+    display: inline-block;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+.btn-editar {
+    background-color: #4CAF50;
+    color: white;
+}
+.btn-editar:hover {
+    background-color: #45a049;
+}
+.btn-excluir {
+    background-color: #f44336;
+    color: white;
+}
+.btn-excluir:hover {
+    background-color: #da190b;
+}
+
+
+/* NAVBAR  */
+.navHome,
+.navClientes {
+    padding: 12px 5px;
+    background-color: #021f3e;
+}
+
+.navHome ul,
+.navClientes ul {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+.navHome ul {
+    justify-content: flex-start;
+}
+
+.navClientes ul {
+    justify-content: flex-end;
+}
+
+.navHome a, .navClientes a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    border-radius: 4px;
+    padding: 8px 10px;
+}
+.navHome a:hover,
+.navHome a:focus,
+.navClientes a:hover,
+.navClientes a:focus{
+    background-color: #049cdd;
+    color: white;
+}
+

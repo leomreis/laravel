@@ -15,9 +15,12 @@ use App\Http\Controllers\ClienteController;
 */
 
 Route::get('/', function () {
-    return redirect('/clientes');
+    return redirect('/home');
 });
-Route::get('/clientes', [ClienteController::class, 'index']);
+Route::get('/home', function () {
+    return view('clientes.home');
+});
+Route::get('/clientes', [ClienteController::class, 'clientes']);
 Route::get('/clientes/novo', [ClienteController::class, 'create']);
 Route::post('/clientes', [ClienteController::class, 'store']);
 Route::delete('/clientes/{cliente}', [ClienteController::class, 'destroy']);

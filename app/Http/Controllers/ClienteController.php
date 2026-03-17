@@ -10,11 +10,11 @@ class ClienteController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function clientes()
     {
         //
         $clientes = Cliente::all();
-        return view('clientes.index', compact('clientes'));
+        return view('clientes.clientes', compact('clientes'));
     }
 
     /**
