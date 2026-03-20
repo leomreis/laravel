@@ -8,7 +8,7 @@
 </head>
 <body>
     <div class="titulo1">
-        <h1>CONTROLE DE CLIENTES</h1>
+        <h1>MINHA EMPRESA</h1>
     </div>
     @include('partials.navbar', ['pagina' => 'home'])
 </body>

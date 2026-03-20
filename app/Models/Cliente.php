@@ -13,4 +13,8 @@ class Cliente extends Model
         'email',
         'telefone',
     ];
+    public function vendas()
+    {
+        return $this->hasMany(Venda::class);
+    }
 }
