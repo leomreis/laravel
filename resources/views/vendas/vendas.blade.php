@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vendas</title>
     <link rel="stylesheet" href="{{ asset('css/estilos.css') }}">
 </head>
-
 <body>
     <div class="titulo1">
         <h1>Área de Vendas</h1>
@@ -15,107 +13,100 @@
 
     @include('partials.navbar', ['pagina' => 'vendas'])
 
-    <div class="vendas-container">
-        <h2>Cadastrar Nova Venda</h2>
+    <div class="page-container">
 
-        @if(session('success'))
-        <div class="mensagem-sucesso">
-            {{ session('success') }}
-        </div>
-        @endif
-
-        @if(session('error'))
-        <div class="mensagem-erro">
-            {{ session('error') }}
-        </div>
-        @endif
-
-        @if($errors->any())
-        <div class="mensagem-erro">
-            <ul>
-                @foreach($errors->all() as $erro)
-                <li>{{ $erro }}</li>
-                @endforeach
-            </ul>
-        </div>
-        @endif
-
-        <form class="boxForm" action="/vendas" method="POST">
+        <form class="form-card" action="/vendas" method="POST">
             @csrf
+            <h2>Nova Venda</h2>
 
-            <div class="campo-form">
-                <label for="cliente_id">Cliente:</label>
-                <select name="cliente_id" id="cliente_id" required>
-                    <option value="">Selecione um cliente</option>
-                    @foreach($clientes as $cliente)
-                    <option value="{{ $cliente->id }}">{{ $cliente->nome }}</option>
-                    @endforeach
-                </select>
-            </div>
+            @if(session('success'))
+                <div class="mensagem-sucesso">{{ session('success') }}</div>
+            @endif
 
-            <div class="campo-form">
-                <label for="data_venda">Data da Venda:</label>
-                <input type="date" name="data_venda" id="data_venda" required>
-            </div>
+            @if(session('error'))
+                <div class="mensagem-erro">{{ session('error') }}</div>
+            @endif
 
-            <div class="campo-form">
-                <label for="status">Status:</label>
-                <select name="status" id="status" required>
-                    <option value="Pendente">Pendente</option>
-                    <option value="Pago">Pago</option>
-                    <option value="Cancelado">Cancelado</option>
-                </select>
-            </div>
+            @if($errors->any())
+                <div class="mensagem-erro">
+                    <ul>
+                        @foreach($errors->all() as $erro)
+                            <li>{{ $erro }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
 
-            <div class="campo-form">
-                <label for="observacao">Observação:</label>
-                <textarea name="observacao" id="observacao" rows="4"></textarea>
-            </div>
-
-            <h3>Produtos da Venda</h3>
-
-            <div id="itens-venda">
-                <div class="item-venda linha-item">
-                    <div class="campo-form">
-                        <label>Produto:</label>
-                        <select name="itens[0][produto_id]" required>
-                            <option value="">Selecione um produto</option>
-                            @foreach($produtos as $produto)
-                            <option value="{{ $produto->id }}">
-                                {{ $produto->nome }} - R$ {{ number_format($produto->preco, 2, ',', '.') }} - Estoque: {{ $produto->estoque }}
+            <div class="campo-grid" style="grid-template-columns: 2fr 1fr 1fr; margin-bottom: 14px;">
+                <div class="campo-form">
+                    <label for="cliente_id">Cliente:</label>
+                    <select name="cliente_id" id="cliente_id" required>
+                        <option value="">Selecione um cliente</option>
+                        @foreach($clientes as $cliente)
+                            <option value="{{ $cliente->id }}" {{ old('cliente_id') == $cliente->id ? 'selected' : '' }}>
+                                {{ $cliente->nome }}
                             </option>
-                            @endforeach
-                        </select>
-                    </div>
+                        @endforeach
+                    </select>
+                </div>
 
-                    <div class="campo-form">
-                        <label>Quantidade:</label>
-                        <input type="number" name="itens[0][quantidade]" min="1" required>
-                    </div>
+                <div class="campo-form">
+                    <label for="data_venda">Data:</label>
+                    <input type="date" name="data_venda" id="data_venda" value="{{ old('data_venda', date('Y-m-d')) }}" required>
+                </div>
 
-                    <div class="campo-form campo-remover">
-                        <label>&nbsp;</label>
-                        <button type="button" class="btn-remover-item" onclick="removerItem(this)">Remover</button>
-                    </div>
+                <div class="campo-form">
+                    <label for="status">Status:</label>
+                    <select name="status" id="status" required>
+                        <option value="Pendente" {{ old('status') == 'Pendente' ? 'selected' : '' }}>Pendente</option>
+                        <option value="Pago" {{ old('status') == 'Pago' ? 'selected' : '' }}>Pago</option>
+                        <option value="Cancelado" {{ old('status') == 'Cancelado' ? 'selected' : '' }}>Cancelado</option>
+                    </select>
                 </div>
             </div>
 
-            <button type="button" class="btn-adicionar-item" onclick="adicionarItem()">+ Adicionar Produto</button>
-            <button type="submit" class="btn-salvar">Salvar Venda</button>
+            <div class="campo-form" style="margin-bottom: 20px;">
+                <label for="observacao">Observação:</label>
+                <textarea name="observacao" id="observacao" rows="2" style="resize: vertical;">{{ old('observacao') }}</textarea>
+            </div>
+
+            <div style="font-size: 12px; font-weight: 700; color: #615bbc; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px;">
+                Produtos
+            </div>
+
+            <div class="itens-header">
+                <span>Produto</span>
+                <span>Quantidade</span>
+                <span>Subtotal</span>
+                <span></span>
+            </div>
+
+            <div id="itens-venda"></div>
+
+            <button type="button" class="btn-add-linha" onclick="adicionarItem()">
+                + Adicionar produto
+            </button>
+
+            <div class="venda-rodape">
+                <div class="venda-total">
+                    Total: <span id="total-geral">R$ 0,00</span>
+                </div>
+                <button type="submit" class="btn-salvar">Salvar Venda</button>
+            </div>
         </form>
 
-        <hr class="divisor-vendas">
+        <h2 style="font-size: 18px; font-weight: 700; color: #1f2d3d; margin-bottom: 12px;">
+            Vendas Cadastradas
+        </h2>
 
-        <h2>Lista de Vendas</h2>
-
-        <div class="tabela-container">
+        <div class="table-container">
             <table class="tabela1">
                 <thead>
                     <tr>
                         <th>ID</th>
                         <th>Cliente</th>
                         <th>Produtos</th>
-                        <th>Valor Total</th>
+                        <th>Total</th>
                         <th>Data</th>
                         <th>Status</th>
                         <th>Observação</th>
@@ -124,96 +115,150 @@
                 </thead>
                 <tbody>
                     @foreach($vendas as $venda)
-                    <tr>
-                        <td>{{ $venda->id }}</td>
-                        <td>{{ $venda->cliente->nome }}</td>
-                        <td>
-                            @foreach($venda->itens as $item)
-                            <div>
-                                {{ $item->produto->nome }} -
-                                Qtd: {{ $item->quantidade }} -
-                                Unit: R$ {{ number_format($item->preco_unitario, 2, ',', '.') }} -
-                                Subtotal: R$ {{ number_format($item->subtotal, 2, ',', '.') }}
-                            </div>
-                            @endforeach
-                        </td>
-                        <td>R$ {{ number_format($venda->valor_total, 2, ',', '.') }}</td>
-                        <td>{{ \Carbon\Carbon::parse($venda->data_venda)->format('d/m/Y') }}</td>
-                        <td>
-                            @if($venda->status == 'Pago')
-                            <span class="status-pago">Pago</span>
-                            @elseif($venda->status == 'Pendente')
-                            <span class="status-pendente">Pendente</span>
-                            @elseif($venda->status == 'Cancelado')
-                            <span class="status-cancelado">Cancelado</span>
-                            @else
-                            <span>{{ $venda->status }}</span>
-                            @endif
-                        </td>
-                        <td>{{ $venda->observacao }}</td>
-                        <td>
-                            <div class="acoes">
-                                <form action="/vendas/{{ $venda->id }}" method="POST">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn-excluir">Excluir</button>
-                                </form>
-                            </div>
-                        </td>
-                    </tr>
+                        <tr>
+                            <td>{{ $venda->id }}</td>
+                            <td>{{ $venda->cliente->nome }}</td>
+                            <td>
+                                @foreach($venda->itens as $item)
+                                    <div style="font-size: 12px; line-height: 1.8;">
+                                        {{ $item->produto->nome }}
+                                        × {{ $item->quantidade }}
+                                        — R$ {{ number_format($item->subtotal, 2, ',', '.') }}
+                                    </div>
+                                @endforeach
+                            </td>
+                            <td><strong>R$ {{ number_format($venda->valor_total, 2, ',', '.') }}</strong></td>
+                            <td>{{ \Carbon\Carbon::parse($venda->data_venda)->format('d/m/Y') }}</td>
+                            <td>
+                                @if($venda->status == 'Pago')
+                                    <span class="status-pago">Pago</span>
+                                @elseif($venda->status == 'Pendente')
+                                    <span class="status-pendente">Pendente</span>
+                                @elseif($venda->status == 'Cancelado')
+                                    <span class="status-cancelado">Cancelado</span>
+                                @else
+                                    <span>{{ $venda->status }}</span>
+                                @endif
+                            </td>
+                            <td>{{ $venda->observacao ?? '—' }}</td>
+                            <td>
+                                <div class="acoes">
+                                    <form action="/vendas/{{ $venda->id }}" method="POST">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn-excluir" onclick="return confirm('Excluir esta venda?')">
+                                            Excluir
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
                     @endforeach
                 </tbody>
             </table>
         </div>
+
     </div>
 
+    @php
+        $produtosJson = $produtos->map(function ($p) {
+            return [
+                'id' => $p->id,
+                'nome' => $p->nome,
+                'preco' => $p->preco,
+                'estoque' => $p->estoque,
+            ];
+        })->values();
+    @endphp
+
     <script>
-        let indiceItem = 1;
+        let indice = 0;
+
+        const produtos = @json($produtosJson);
+
+        function formatarReais(valor) {
+            return 'R$ ' + Number(valor).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+
+        function atualizarTotal() {
+            let total = 0;
+
+            document.querySelectorAll('.item-subtotal').forEach(function (el) {
+                const val = parseFloat(el.dataset.valor || 0);
+                total += val;
+            });
+
+            document.getElementById('total-geral').textContent = formatarReais(total);
+        }
+
+        function atualizarSubtotal(index) {
+            const select = document.getElementById('produto_' + index);
+            const qtdInput = document.getElementById('qtd_' + index);
+            const sub = document.getElementById('sub_' + index);
+
+            if (!select || !qtdInput || !sub) return;
+
+            const produtoId = parseInt(select.value);
+            const qtd = parseFloat(qtdInput.value) || 0;
+            const produto = produtos.find(function (p) {
+                return parseInt(p.id) === produtoId;
+            });
+
+            const preco = produto ? parseFloat(produto.preco) : 0;
+            const subtotal = preco * qtd;
+
+            sub.value = subtotal > 0 ? formatarReais(subtotal) : '';
+            sub.dataset.valor = subtotal;
+
+            atualizarTotal();
+        }
 
         function adicionarItem() {
             const container = document.getElementById('itens-venda');
+            const div = document.createElement('div');
 
-            const novoItem = document.createElement('div');
-            novoItem.classList.add('item-venda', 'linha-item');
+            div.classList.add('item-linha');
+            div.id = 'item_' + indice;
 
-            novoItem.innerHTML = `
-                <div class="campo-form">
-                    <label>Produto:</label>
-                    <select name="itens[${indiceItem}][produto_id]" required>
-                        <option value="">Selecione um produto</option>
-                        @foreach($produtos as $produto)
-                            <option value="{{ $produto->id }}">
-                                {{ $produto->nome }} - R$ {{ number_format($produto->preco, 2, ',', '.') }} - Estoque: {{ $produto->estoque }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
+            const opcoes = produtos.map(function (p) {
+                return `<option value="${p.id}">${p.nome} — R$ ${parseFloat(p.preco).toFixed(2).replace('.', ',')} (est: ${p.estoque})</option>`;
+            }).join('');
 
-                <div class="campo-form">
-                    <label>Quantidade:</label>
-                    <input type="number" name="itens[${indiceItem}][quantidade]" min="1" required>
-                </div>
+            div.innerHTML = `
+                <select id="produto_${indice}" name="itens[${indice}][produto_id]" required onchange="atualizarSubtotal(${indice})">
+                    <option value="">Selecione um produto</option>
+                    ${opcoes}
+                </select>
 
-                <div class="campo-form campo-remover">
-                    <label>&nbsp;</label>
-                    <button type="button" class="btn-remover-item" onclick="removerItem(this)">Remover</button>
-                </div>
+                <input type="number" id="qtd_${indice}" name="itens[${indice}][quantidade]" min="1" value="1" required oninput="atualizarSubtotal(${indice})">
+
+                <input type="text" id="sub_${indice}" class="item-subtotal" readonly data-valor="0" placeholder="—">
+
+                <button type="button" class="btn-remover-linha" onclick="removerItem('item_${indice}')">×</button>
             `;
 
-            container.appendChild(novoItem);
-            indiceItem++;
+            container.appendChild(div);
+            indice++;
+            atualizarTotal();
         }
 
-        function removerItem(botao) {
-            const itens = document.querySelectorAll('.linha-item');
+        function removerItem(id) {
+            const itens = document.querySelectorAll('.item-linha');
 
-            if (itens.length > 1) {
-                botao.closest('.linha-item').remove();
-            } else {
+            if (itens.length <= 1) {
                 alert('A venda precisa ter pelo menos um produto.');
+                return;
             }
+
+            const item = document.getElementById(id);
+            if (item) {
+                item.remove();
+            }
+
+            atualizarTotal();
         }
+
+        adicionarItem();
     </script>
 </body>
-
 </html>

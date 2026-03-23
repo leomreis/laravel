@@ -20,17 +20,37 @@ class ProdutoController extends Controller
 
     public function store(Request $request)
     {
-        $validatedData = $request->validate([
-            'nome' => 'required|string|max:255',
+        $request->validate([
+            'nome'      => 'required|string|max:255',
             'descricao' => 'nullable|string',
-            'preco' => 'required|numeric|min:0',
-            'estoque' => 'required|integer|min:0',
+            'preco'     => 'required|numeric|min:0',
+            'estoque'   => 'required|integer|min:0',
         ]);
 
-        Produto::create($validatedData);
+        Produto::create($request->all());
 
         return redirect()->route('produtos.index')
             ->with('success', 'Produto criado com sucesso!');
+    }
+
+    public function edit(Produto $produto)
+    {
+        return view('produtos.edit', compact('produto'));
+    }
+
+    public function update(Request $request, Produto $produto)
+    {
+        $request->validate([
+            'nome'      => 'required|string|max:255',
+            'descricao' => 'nullable|string',
+            'preco'     => 'required|numeric|min:0',
+            'estoque'   => 'required|integer|min:0',
+        ]);
+
+        $produto->update($request->all());
+
+        return redirect()->route('produtos.index')
+            ->with('success', 'Produto atualizado com sucesso!');
     }
 
     public function destroy(Produto $produto)
@@ -38,6 +58,6 @@ class ProdutoController extends Controller
         $produto->delete();
 
         return redirect()->route('produtos.index')
-            ->with('success', 'Produto deletado com sucesso!');
+            ->with('success', 'Produto excluído com sucesso!');
     }
 }

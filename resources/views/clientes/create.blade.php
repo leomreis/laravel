@@ -1,29 +1,55 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Novo Cliente</title>
+    <link rel="stylesheet" href="{{ asset('css/estilos.css') }}">
 </head>
-
 <body>
-    <h1>Cadastrar Novo Cliente</h1>
-    <form action="/clientes" method="POST">
-        @csrf
-        <label for="nome">Nome:</label><br>
-        <input type="text" id="nome" name="nome" required><br><br>
+    <div class="titulo1">
+        <h1>Novo Cliente</h1>
+    </div>
 
-        <label for="email">E-mail</label><br>
-        <input type="email" id="email" name="email" required><br><br>
+    @include('partials.navbar', ['pagina' => 'clientes'])
 
-        <label for="telefone">Telefone</label><br>
-        <input type="text" id="telefone" name="telefone"><br><br>
+    <div class="page-container-sm">
 
-        <button type="submit">Salvar Cliente</button>
-    </form>
-    <br>
-    <a href="/clientes">Voltar para a Lista</a>
+        @if($errors->any())
+            <div class="mensagem-erro">
+                <ul>
+                    @foreach($errors->all() as $erro)
+                        <li>{{ $erro }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <form class="form-card" action="/clientes" method="POST">
+            @csrf
+            <h2>Cadastrar Novo Cliente</h2>
+
+            <div class="campo-form">
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" name="nome" value="{{ old('nome') }}" required>
+            </div>
+
+            <div class="campo-form">
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" value="{{ old('email') }}" required>
+            </div>
+
+            <div class="campo-form">
+                <label for="telefone">Telefone:</label>
+                <input type="text" id="telefone" name="telefone" value="{{ old('telefone') }}">
+            </div>
+
+            <div class="form-actions">
+                <a href="/clientes" class="btn-cancelar">Cancelar</a>
+                <button type="submit" class="btn-salvar">Salvar Cliente</button>
+            </div>
+        </form>
+
+    </div>
 </body>
-
 </html>

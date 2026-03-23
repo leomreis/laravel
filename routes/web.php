@@ -13,19 +13,24 @@ Route::get('/home', function () {
     return view('home.home');
 });
 
-Route::get('/clientes', [ClienteController::class, 'clientes']);
-Route::get('/clientes/novo', [ClienteController::class, 'create']);
-Route::post('/clientes', [ClienteController::class, 'store']);
-Route::delete('/clientes/{cliente}', [ClienteController::class, 'destroy']);
+// Clientes
+Route::get('/clientes',                  [ClienteController::class, 'clientes']);
+Route::get('/clientes/novo',             [ClienteController::class, 'create']);
+Route::post('/clientes',                 [ClienteController::class, 'store']);
+Route::get('/clientes/{cliente}',        [ClienteController::class, 'show']);
 Route::get('/clientes/{cliente}/editar', [ClienteController::class, 'edit']);
-Route::put('/clientes/{cliente}', [ClienteController::class, 'update']);
+Route::put('/clientes/{cliente}',        [ClienteController::class, 'update']);
+Route::delete('/clientes/{cliente}',     [ClienteController::class, 'destroy']);
 
-Route::get('/vendas', [VendasController::class, 'index']);
-Route::post('/vendas', [VendasController::class, 'store']);
-Route::delete('/vendas/{venda}', [VendasController::class, 'destroy']);
+// Vendas
+Route::get('/vendas',              [VendasController::class, 'index']);
+Route::post('/vendas',             [VendasController::class, 'store']);
+Route::delete('/vendas/{venda}',   [VendasController::class, 'destroy']);
 
-
-Route::get('/produtos', [ProdutoController::class, 'index'])->name('produtos.index');
-Route::get('/produtos/novo', [ProdutoController::class, 'create'])->name('produtos.create');
-Route::post('/produtos', [ProdutoController::class, 'store'])->name('produtos.store');
-Route::delete('/produtos/{produto}', [ProdutoController::class, 'destroy'])->name('produtos.destroy');
+// Produtos
+Route::get('/produtos',                   [ProdutoController::class, 'index'])->name('produtos.index');
+Route::get('/produtos/novo',              [ProdutoController::class, 'create'])->name('produtos.create');
+Route::post('/produtos',                  [ProdutoController::class, 'store'])->name('produtos.store');
+Route::get('/produtos/{produto}/editar',  [ProdutoController::class, 'edit'])->name('produtos.edit');
+Route::put('/produtos/{produto}',         [ProdutoController::class, 'update'])->name('produtos.update');
+Route::delete('/produtos/{produto}',      [ProdutoController::class, 'destroy'])->name('produtos.destroy');
