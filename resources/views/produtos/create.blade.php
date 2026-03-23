@@ -4,18 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Novo Produto</title>
-    <link rel="stylesheet" href="{{ asset('css/estilos.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/produtos-create.css') }}">
 </head>
 <body>
-    <div class="titulo1">
+    <div class="titulo-produto">
         <h1>Cadastrar Produto</h1>
     </div>
 
     @include('partials.navbar', ['pagina' => 'produtos'])
 
-    <div style="padding: 20px;">
+    <div class="produto-create-container">
         @if ($errors->any())
-            <div style="color: red;">
+            <div class="mensagem-erro">
                 <ul>
                     @foreach ($errors->all() as $erro)
                         <li>{{ $erro }}</li>
@@ -24,26 +24,34 @@
             </div>
         @endif
 
-        <form action="{{ route('produtos.store') }}" method="POST">
+        <form class="produto-create-form" action="{{ route('produtos.store') }}" method="POST">
             @csrf
 
-            <label for="nome">Nome:</label><br>
-            <input type="text" name="nome" id="nome" value="{{ old('nome') }}">
-            <br><br>
+            <div class="campo-form">
+                <label for="nome">Nome:</label>
+                <input type="text" name="nome" id="nome" value="{{ old('nome') }}">
+            </div>
 
-            <label for="descricao">Descrição:</label><br>
-            <textarea name="descricao" id="descricao">{{ old('descricao') }}</textarea>
-            <br><br>
+            <div class="campo-form">
+                <label for="descricao">Descrição:</label>
+                <textarea name="descricao" id="descricao">{{ old('descricao') }}</textarea>
+            </div>
 
-            <label for="preco">Preço:</label><br>
-            <input type="number" step="0.01" name="preco" id="preco" value="{{ old('preco') }}">
-            <br><br>
+            <div class="campo-grid">
+                <div class="campo-form">
+                    <label for="preco">Preço:</label>
+                    <input type="number" step="0.01" name="preco" id="preco" value="{{ old('preco') }}">
+                </div>
 
-            <label for="estoque">Estoque:</label><br>
-            <input type="number" name="estoque" id="estoque" value="{{ old('estoque') }}">
-            <br><br>
+                <div class="campo-form">
+                    <label for="estoque">Estoque:</label>
+                    <input type="number" name="estoque" id="estoque" value="{{ old('estoque') }}">
+                </div>
+            </div>
 
-            <button type="submit">Salvar Produto</button>
+            <div class="acoes-form">
+                <button type="submit" class="btn-salvar-produto">Salvar Produto</button>
+            </div>
         </form>
     </div>
 </body>

@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class ItemVenda extends Model
 {
     use HasFactory;
+
     protected $fillable = [
         'venda_id',
         'produto_id',
@@ -15,8 +16,14 @@ class ItemVenda extends Model
         'preco_unitario',
         'subtotal',
     ];
+
     public function venda()
     {
-        return $this->belongsTo(ItemVenda::class);
-}
+        return $this->belongsTo(Venda::class);
+    }
+
+    public function produto()
+    {
+        return $this->belongsTo(Produto::class);
+    }
 }

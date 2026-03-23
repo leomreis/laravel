@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Venda extends Model
 {
     use HasFactory;
+
     protected $fillable = [
         'cliente_id',
         'valor_total',
@@ -15,12 +16,14 @@ class Venda extends Model
         'status',
         'observacao',
     ];
+
     public function cliente()
-{
-    return $this->belongsTo(Cliente::class);
-}
-public function produto()
-{
-    return $this->hasMany(Produto::class);
-}
+    {
+        return $this->belongsTo(Cliente::class);
+    }
+
+    public function itens()
+    {
+        return $this->hasMany(ItemVenda::class);
+    }
 }

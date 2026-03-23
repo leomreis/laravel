@@ -1,0 +1,186 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #eef7f8;
+    font-family: Arial, sans-serif;
+    color: #1f2d3d;
+}
+
+/* topo */
+.titulo-produto {
+    text-align: center;
+    background: linear-gradient(90deg, #0f7c82, #14919b);
+    padding: 16px;
+    color: white;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.titulo-produto h1 {
+    font-size: 28px;
+    margin: 0;
+}
+
+/* reaproveitando a navbar atual */
+.navHome,
+.navClientes,
+.navbar {
+    padding: 12px 5px;
+    background-color: #083c4a;
+}
+
+.navHome ul,
+.navClientes ul,
+.navbar ul {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+    gap: 8px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+.navHome a,
+.navClientes a,
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    border-radius: 4px;
+    padding: 8px 12px;
+    transition: 0.3s;
+}
+
+.navHome a:hover,
+.navHome a:focus,
+.navClientes a:hover,
+.navClientes a:focus,
+.navbar a:hover,
+.navbar a:focus {
+    background-color: #12a4b0;
+    color: white;
+}
+
+/* container */
+.produto-create-container {
+    max-width: 760px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+/* mensagens */
+.mensagem-erro {
+    background-color: #ffe3e3;
+    color: #9b1c1c;
+    border: 1px solid #f5b5b5;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+}
+
+.mensagem-erro ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+/* formulário */
+.produto-create-form {
+    background-color: white;
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10);
+    border-top: 6px solid #14919b;
+}
+
+.campo-form {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.campo-form label {
+    font-weight: bold;
+    margin-bottom: 7px;
+    color: #18444a;
+}
+
+.campo-form input,
+.campo-form textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #c8d7da;
+    border-radius: 8px;
+    font-size: 15px;
+    background-color: #fbfefe;
+    transition: 0.3s;
+}
+
+.campo-form input:focus,
+.campo-form textarea:focus {
+    outline: none;
+    border-color: #14919b;
+    box-shadow: 0 0 0 4px rgba(20, 145, 155, 0.15);
+}
+
+.campo-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.campo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* ações */
+.acoes-form {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+}
+
+.btn-salvar-produto {
+    background-color: #14919b;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-salvar-produto:hover {
+    background-color: #0f7c82;
+}
+
+/* responsivo */
+@media (max-width: 768px) {
+    .produto-create-container {
+        margin: 25px auto;
+    }
+
+    .produto-create-form {
+        padding: 20px;
+    }
+
+    .campo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .acoes-form {
+        justify-content: stretch;
+    }
+
+    .btn-salvar-produto {
+        width: 100%;
+    }
+}
