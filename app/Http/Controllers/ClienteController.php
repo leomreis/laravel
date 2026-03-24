@@ -7,10 +7,78 @@ use Illuminate\Http\Request;
 
 class ClienteController extends Controller
 {
-    public function clientes()
+    public function clientes(Request $request)
     {
-        $clientes = Cliente::all();
-        return view('clientes.clientes', compact('clientes'));
+        $busca = trim((string) $request->get('busca', ''));
+        $tipo = $request->get('tipo', '');
+        $cidade = trim((string) $request->get('cidade', ''));
+        $ordenar = $request->get('ordenar', 'recentes');
+
+        $query = Cliente::query()->withCount('vendas');
+
+        if ($busca !== '') {
+            $query->where(function ($q) use ($busca) {
+                $q->where('nome', 'like', "%{$busca}%")
+                    ->orWhere('email', 'like', "%{$busca}%")
+                    ->orWhere('cpf_cnpj', 'like', "%{$busca}%")
+                    ->orWhere('telefone', 'like', "%{$busca}%")
+                    ->orWhere('telefone2', 'like', "%{$busca}%");
+            });
+        }
+
+        if (in_array($tipo, ['F', 'J'])) {
+            $query->where('tipo_pessoa', $tipo);
+        }
+
+        if ($cidade !== '') {
+            $query->where('cidade', 'like', "%{$cidade}%");
+        }
+
+        switch ($ordenar) {
+            case 'nome_asc':
+                $query->orderBy('nome');
+                break;
+            case 'nome_desc':
+                $query->orderByDesc('nome');
+                break;
+            case 'mais_vendas':
+                $query->orderByDesc('vendas_count')->orderBy('nome');
+                break;
+            case 'antigos':
+                $query->orderBy('id');
+                break;
+            default:
+                $query->orderByDesc('id');
+                break;
+        }
+
+        $clientes = $query->paginate(10)->withQueryString();
+
+        $totalClientes = Cliente::count();
+        $totalFiltrado = $clientes->total();
+        $clientesFisicos = Cliente::where('tipo_pessoa', 'F')->count();
+        $clientesJuridicos = Cliente::where('tipo_pessoa', 'J')->count();
+
+        $cidades = Cliente::query()
+            ->whereNotNull('cidade')
+            ->where('cidade', '!=', '')
+            ->orderBy('cidade')
+            ->pluck('cidade')
+            ->unique()
+            ->values();
+
+        return view('clientes.clientes', compact(
+            'clientes',
+            'busca',
+            'tipo',
+            'cidade',
+            'ordenar',
+            'totalClientes',
+            'totalFiltrado',
+            'clientesFisicos',
+            'clientesJuridicos',
+            'cidades'
+        ));
     }
 
     public function create()
@@ -38,6 +106,7 @@ class ClienteController extends Controller
         ]);
 
         Cliente::create($request->all());
+
         return redirect('/clientes')->with('success', 'Cliente cadastrado com sucesso!');
     }
 
@@ -45,9 +114,9 @@ class ClienteController extends Controller
     {
         $cliente->load(['vendas.itens.produto']);
 
-        $totalGasto    = $cliente->vendas->sum('valor_total');
-        $totalVendas   = $cliente->vendas->count();
-        $ultimaVenda   = $cliente->vendas->sortByDesc('data_venda')->first();
+        $totalGasto = $cliente->vendas->sum('valor_total');
+        $totalVendas = $cliente->vendas->count();
+        $ultimaVenda = $cliente->vendas->sortByDesc('data_venda')->first();
 
         return view('clientes.show', compact('cliente', 'totalGasto', 'totalVendas', 'ultimaVenda'));
     }
@@ -77,12 +146,14 @@ class ClienteController extends Controller
         ]);
 
         $cliente->update($request->all());
+
         return redirect('/clientes')->with('success', 'Cliente atualizado com sucesso!');
     }
 
     public function destroy(Cliente $cliente)
     {
         $cliente->delete();
+
         return redirect('/clientes')->with('success', 'Cliente excluído com sucesso!');
     }
 }

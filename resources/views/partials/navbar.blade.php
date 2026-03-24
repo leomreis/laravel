@@ -1,8 +1,7 @@
 <nav class="navHome">
     <ul>
         @if($pagina != 'home')
-            <li><a href="javascript:history.back()">← Voltar</a></li>
-            <li><a href="/">Home</a></li>
+            <li><a href="{{ route('home') }}">Home</a></li>
         @endif
 
         @if($pagina != 'clientes')
@@ -16,5 +15,18 @@
         @if($pagina != 'produtos')
             <li><a href="/produtos">Produtos</a></li>
         @endif
+
+        @auth
+            <li class="nav-user-area">
+                <span class="nav-user-name">{{ auth()->user()->name }}</span>
+
+                <form method="POST" action="{{ route('logout') }}" style="margin:0;">
+                    @csrf
+                    <button type="submit" class="btn-cancelar nav-logout-btn">
+                        Sair
+                    </button>
+                </form>
+            </li>
+        @endauth
     </ul>
 </nav>
