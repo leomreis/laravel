@@ -82,14 +82,14 @@ body {
 .tabela1 th {
     background-color: #615bbc;
     color: white;
-    padding: 12px 14px;
+    padding: 12px 30px;
     text-align: left;
     font-weight: 600;
     white-space: nowrap;
 }
 
 .tabela1 td {
-    padding: 11px 14px;
+    padding: 11px 20px;
     border-bottom: 1px solid #eeecfb;
     vertical-align: middle;
 }
@@ -235,13 +235,13 @@ body {
    CONTAINER DE PÁGINAS
 ======================================== */
 .page-container {
-    max-width: 1300px;
+    max-width: 1600px;
     margin: 28px auto;
     padding: 0 32px 40px;
 }
 
 .page-container-sm {
-    max-width: 780px;
+    max-width: 900px;
     margin: 28px auto;
     padding: 0 32px 40px;
 }
@@ -707,8 +707,8 @@ body {
 .dashboard-grid-cards {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-    margin-bottom: 18px;
+    gap: 60px;
+    margin-bottom: 24px;
 }
 
 .dashboard-grid-cards-sec {
@@ -1075,4 +1075,24 @@ body {
     .toolbar-between .acoes {
         justify-content: stretch;
     }
+}
+
+/* ========================================
+   FORMULÁRIO DE PRODUTO
+======================================== */
+.form-topo-produto {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.form-topo-produto h2 {
+    margin-bottom: 6px;
+}
+
+.form-topo-produto p {
+    font-size: 14px;
+    color: #667085;
 }

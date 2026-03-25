@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Novo Cliente</title>
+    <title>Novo Produto</title>
     <link rel="stylesheet" href="{{ asset('css/estilos.css') }}">
 </head>
 <body>
     <div class="titulo1">
-        <h1>Novo Cliente</h1>
+        <h1>Novo Produto</h1>
     </div>
 
-    @include('partials.navbar', ['pagina' => 'clientes'])
+    @include('partials.navbar', ['pagina' => 'produtos'])
 
     <div class="page-container-sm">
 
@@ -25,120 +25,90 @@
             </div>
         @endif
 
-        <form class="form-card" action="/clientes" method="POST">
+        <form class="form-card" action="{{ route('produtos.store') }}" method="POST">
             @csrf
 
-            {{-- DADOS PESSOAIS --}}
-            <h2>Dados Pessoais</h2>
-
-            <div class="campo-form">
-                <label>Tipo de Pessoa:</label>
-                <div style="display: flex; gap: 20px; margin-top: 4px;">
-                    <label style="font-weight: normal; display: flex; align-items: center; gap: 6px;">
-                        <input type="radio" name="tipo_pessoa" value="F"
-                            {{ old('tipo_pessoa', 'F') == 'F' ? 'checked' : '' }}>
-                        Pessoa Física
-                    </label>
-                    <label style="font-weight: normal; display: flex; align-items: center; gap: 6px;">
-                        <input type="radio" name="tipo_pessoa" value="J"
-                            {{ old('tipo_pessoa') == 'J' ? 'checked' : '' }}>
-                        Pessoa Jurídica
-                    </label>
+            <div class="form-topo-produto">
+                <div>
+                    <h2>Cadastrar Novo Produto</h2>
+                    <p>Preencha as informações do produto para disponibilizá-lo no sistema.</p>
                 </div>
             </div>
 
-            <div class="campo-form">
-                <label for="nome">Nome / Razão Social:</label>
-                <input type="text" id="nome" name="nome" value="{{ old('nome') }}" required>
-            </div>
+            <div class="bloco-formulario">
+                <h3 class="subtitulo-formulario">Dados do produto</h3>
 
-            <div class="campo-form">
-                <label for="cpf_cnpj">CPF / CNPJ:</label>
-                <input type="text" id="cpf_cnpj" name="cpf_cnpj" value="{{ old('cpf_cnpj') }}"
-                    placeholder="000.000.000-00 ou 00.000.000/0000-00" maxlength="18">
-            </div>
-
-            {{-- CONTATO --}}
-            <h2 style="margin-top: 24px;">Contato</h2>
-
-            <div class="campo-form">
-                <label for="email">E-mail:</label>
-                <input type="email" id="email" name="email" value="{{ old('email') }}" required>
-            </div>
-
-            <div class="campo-grid">
                 <div class="campo-form">
-                    <label for="telefone">Telefone Principal:</label>
-                    <input type="text" id="telefone" name="telefone" value="{{ old('telefone') }}"
-                        placeholder="(00) 00000-0000">
+                    <label for="nome">Nome do produto</label>
+                    <input
+                        type="text"
+                        id="nome"
+                        name="nome"
+                        value="{{ old('nome') }}"
+                        required
+                        placeholder="Ex.: Camiseta básica"
+                    >
                 </div>
-                <div class="campo-form">
-                    <label for="telefone2">Telefone Secundário:</label>
-                    <input type="text" id="telefone2" name="telefone2" value="{{ old('telefone2') }}"
-                        placeholder="(00) 00000-0000">
-                </div>
-            </div>
 
-            {{-- ENDEREÇO --}}
-            <h2 style="margin-top: 24px;">Endereço</h2>
-
-            <div class="campo-grid">
                 <div class="campo-form">
-                    <label for="cep">CEP:</label>
-                    <input type="text" id="cep" name="cep" value="{{ old('cep') }}"
-                        placeholder="00000-000" maxlength="9">
+                    <label for="descricao">Descrição</label>
+                    <textarea
+                        id="descricao"
+                        name="descricao"
+                        rows="4"
+                        placeholder="Descreva o produto, características, tamanho, cor, etc."
+                    >{{ old('descricao') }}</textarea>
                 </div>
-                <div class="campo-form">
-                    <label for="estado">Estado (UF):</label>
-                    <input type="text" id="estado" name="estado" value="{{ old('estado') }}"
-                        placeholder="MG" maxlength="2" style="text-transform: uppercase;">
-                </div>
-            </div>
 
-            <div class="campo-form">
-                <label for="logradouro">Logradouro:</label>
-                <input type="text" id="logradouro" name="logradouro" value="{{ old('logradouro') }}"
-                    placeholder="Rua, Avenida, Travessa...">
-            </div>
+                <div class="campo-grid">
+                    <div class="campo-form">
+                        <label for="preco">Preço (R$)</label>
+                        <input
+                            type="number"
+                            step="0.01"
+                            min="0"
+                            id="preco"
+                            name="preco"
+                            value="{{ old('preco') }}"
+                            required
+                            placeholder="0,00"
+                        >
+                    </div>
 
-            <div class="campo-grid">
-                <div class="campo-form">
-                    <label for="numero">Número:</label>
-                    <input type="text" id="numero" name="numero" value="{{ old('numero') }}"
-                        placeholder="Ex: 123 ou S/N">
+                    <div class="campo-form">
+                        <label for="estoque">Quantidade em estoque</label>
+                        <input
+                            type="number"
+                            min="0"
+                            id="estoque"
+                            name="estoque"
+                            value="{{ old('estoque', 0) }}"
+                            required
+                            placeholder="0"
+                        >
+                    </div>
                 </div>
-                <div class="campo-form">
-                    <label for="complemento">Complemento:</label>
-                    <input type="text" id="complemento" name="complemento" value="{{ old('complemento') }}"
-                        placeholder="Apto, Bloco, Sala...">
-                </div>
-            </div>
-
-            <div class="campo-grid">
-                <div class="campo-form">
-                    <label for="bairro">Bairro:</label>
-                    <input type="text" id="bairro" name="bairro" value="{{ old('bairro') }}">
-                </div>
-                <div class="campo-form">
-                    <label for="cidade">Cidade:</label>
-                    <input type="text" id="cidade" name="cidade" value="{{ old('cidade') }}">
-                </div>
-            </div>
-
-            {{-- OBSERVAÇÕES --}}
-            <h2 style="margin-top: 24px;">Observações</h2>
-
-            <div class="campo-form">
-                <label for="observacao">Observação:</label>
-                <textarea id="observacao" name="observacao">{{ old('observacao') }}</textarea>
             </div>
 
             <div class="form-actions">
-                <a href="/clientes" class="btn-cancelar">Cancelar</a>
-                <button type="submit" class="btn-salvar">Salvar Cliente</button>
+                <a href="{{ route('produtos.index') }}" class="btn-cancelar">Cancelar</a>
+                <button type="submit" class="btn-salvar">Salvar Produto</button>
             </div>
         </form>
 
     </div>
+
+    <script>
+        const precoInput = document.getElementById('preco');
+
+        precoInput.addEventListener('blur', function () {
+            if (this.value !== '') {
+                const valor = parseFloat(this.value.replace(',', '.'));
+                if (!isNaN(valor)) {
+                    this.value = valor.toFixed(2);
+                }
+            }
+        });
+    </script>
 </body>
 </html>

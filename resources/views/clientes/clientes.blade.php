@@ -17,7 +17,7 @@
 
     <div class="page-container">
 
-        @if(session('success'))
+        @if (session('success'))
             <div class="mensagem-sucesso">{{ session('success') }}</div>
         @endif
 
@@ -48,13 +48,8 @@
                 <div class="filtros-grid">
                     <div class="campo-form">
                         <label for="busca">Pesquisar</label>
-                        <input
-                            type="text"
-                            id="busca"
-                            name="busca"
-                            value="{{ request('busca') }}"
-                            placeholder="Nome, e-mail, CPF/CNPJ ou telefone"
-                        >
+                        <input type="text" id="busca" name="busca" value="{{ request('busca') }}"
+                            placeholder="Nome, e-mail, CPF/CNPJ ou telefone">
                     </div>
 
                     <div class="campo-form">
@@ -62,7 +57,8 @@
                         <select id="tipo" name="tipo">
                             <option value="">Todos</option>
                             <option value="F" {{ request('tipo') == 'F' ? 'selected' : '' }}>Pessoa Física</option>
-                            <option value="J" {{ request('tipo') == 'J' ? 'selected' : '' }}>Pessoa Jurídica</option>
+                            <option value="J" {{ request('tipo') == 'J' ? 'selected' : '' }}>Pessoa Jurídica
+                            </option>
                         </select>
                     </div>
 
@@ -70,8 +66,9 @@
                         <label for="cidade">Cidade</label>
                         <select id="cidade" name="cidade">
                             <option value="">Todas</option>
-                            @foreach($cidades as $itemCidade)
-                                <option value="{{ $itemCidade }}" {{ request('cidade') == $itemCidade ? 'selected' : '' }}>
+                            @foreach ($cidades as $itemCidade)
+                                <option value="{{ $itemCidade }}"
+                                    {{ request('cidade') == $itemCidade ? 'selected' : '' }}>
                                     {{ $itemCidade }}
                                 </option>
                             @endforeach
@@ -81,11 +78,17 @@
                     <div class="campo-form">
                         <label for="ordenar">Ordenar por</label>
                         <select id="ordenar" name="ordenar">
-                            <option value="recentes" {{ request('ordenar', 'recentes') == 'recentes' ? 'selected' : '' }}>Mais recentes</option>
-                            <option value="antigos" {{ request('ordenar') == 'antigos' ? 'selected' : '' }}>Mais antigos</option>
-                            <option value="nome_asc" {{ request('ordenar') == 'nome_asc' ? 'selected' : '' }}>Nome A-Z</option>
-                            <option value="nome_desc" {{ request('ordenar') == 'nome_desc' ? 'selected' : '' }}>Nome Z-A</option>
-                            <option value="mais_vendas" {{ request('ordenar') == 'mais_vendas' ? 'selected' : '' }}>Mais compras</option>
+                            <option value="recentes"
+                                {{ request('ordenar', 'recentes') == 'recentes' ? 'selected' : '' }}>Mais recentes
+                            </option>
+                            <option value="antigos" {{ request('ordenar') == 'antigos' ? 'selected' : '' }}>Mais
+                                antigos</option>
+                            <option value="nome_asc" {{ request('ordenar') == 'nome_asc' ? 'selected' : '' }}>Nome A-Z
+                            </option>
+                            <option value="nome_desc" {{ request('ordenar') == 'nome_desc' ? 'selected' : '' }}>Nome
+                                Z-A</option>
+                            <option value="mais_vendas" {{ request('ordenar') == 'mais_vendas' ? 'selected' : '' }}>
+                                Mais compras</option>
                         </select>
                     </div>
                 </div>
@@ -128,7 +131,9 @@
                             <td>{{ $cliente->id }}</td>
                             <td>{{ $cliente->nome }}</td>
                             <td>
-                                <span style="background: {{ $bgTipo }}; color: {{ $corTipo }}; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 600;">
+                                <span
+                                    style="background: {{ $bgTipo }}; color: {{ $corTipo }};
+                                 padding: 2px 10px; border-radius: 10px; font-size: 12px; font-weight: 600;">
                                     {{ $textoTipo }}
                                 </span>
                             </td>
@@ -136,7 +141,7 @@
                             <td>{{ $cliente->email }}</td>
                             <td>{{ $cliente->telefone ?: ($cliente->telefone2 ?: '—') }}</td>
                             <td>
-                                @if($cliente->cidade)
+                                @if ($cliente->cidade)
                                     {{ $cliente->cidade }}{{ $cliente->estado ? ' / ' . strtoupper($cliente->estado) : '' }}
                                 @else
                                     —
@@ -146,7 +151,7 @@
                             <td>
                                 <div class="acoes">
                                     <a href="/clientes/{{ $cliente->id }}" class="btn-salvar btn-sm">
-                                        Ver perfil
+                                        Perfil
                                     </a>
 
                                     <a href="/clientes/{{ $cliente->id }}/editar" class="btn-editar btn-sm">
@@ -156,7 +161,8 @@
                                     <form action="/clientes/{{ $cliente->id }}" method="POST">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn-excluir btn-sm" onclick="return confirm('Excluir este cliente?')">
+                                        <button type="submit" class="btn-excluir btn-sm"
+                                            onclick="return confirm('Excluir este cliente?')">
                                             Excluir
                                         </button>
                                     </form>
